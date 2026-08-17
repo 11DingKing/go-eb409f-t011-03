@@ -43,7 +43,7 @@ func (s *Service) ApproveDrill(drillID, supervisorID string) (blackstart.Drill, 
 		return blackstart.Drill{}, err
 	}
 	if _, err := s.locks.Acquire(d.CabinID, d.TeamID, "drill"); err != nil {
-		return blackstart.Drill{}, fmt.Errorf("acquire work lock: %v", err)
+		return blackstart.Drill{}, fmt.Errorf("acquire work lock: %w", err)
 	}
 	if err := s.windows.Occupy(d.CabinID, d.ID); err != nil {
 		s.locks.Release(d.CabinID, d.TeamID)
